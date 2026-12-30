@@ -6,84 +6,232 @@
 <title>🎀 لعبة جوجو التعليمية 🎀</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet" />
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;color:#333;user-select:none;overflow-x:hidden}
-.screen{display:none;min-height:100vh;padding:16px;animation:fadeIn .4s ease}
-.screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-#home{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background-image:linear-gradient(rgba(45,25,90,.38),rgba(30,20,70,.52)),url('jojo.jpg'),linear-gradient(135deg,#667eea 0%,#764ba2 100%);background-size:cover,cover,cover;background-position:center,center 25%,center;background-repeat:no-repeat}
-#home.active{display:flex}
-.home-card{background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.45);border-radius:32px;padding:26px 20px;width:100%;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
-#home h1{font-size:clamp(28px,7vw,44px);color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.5);margin-bottom:8px;font-weight:900}
-#home p{font-size:clamp(18px,4.5vw,24px);color:#fff;margin-bottom:24px;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.45)}
-.menu{display:flex;flex-direction:column;gap:14px;width:100%}
-.menu-btn{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 24px;border:none;border-radius:22px;font-size:clamp(19px,5vw,24px);font-weight:800;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s;font-family:inherit;width:100%}
-.menu-btn:hover,.menu-btn:active{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.menu-btn .emoji{font-size:1.5em}
-.animals-btn{background:linear-gradient(135deg,#ff9a56,#ff6b6b)}
-.colors-btn{background:linear-gradient(135deg,#56ccf2,#2f80ed)}
-.coloring-btn{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}
-header{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto 14px;gap:12px;flex-wrap:wrap;width:100%}
-header h2{font-size:clamp(22px,5vw,32px);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.3);font-weight:900}
-.back-btn{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);color:#fff;padding:10px 20px;border-radius:16px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;backdrop-filter:blur(6px);transition:background .2s,transform .15s}
-.back-btn:hover,.back-btn:active{background:rgba(255,255,255,.4);transform:scale(1.04)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:14px;max-width:900px;margin:0 auto;padding-bottom:30px}
-.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 8px;border:none;border-radius:20px;background:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.15);transition:transform .2s,box-shadow .2s;font-family:inherit;min-height:135px}
-.card:hover,.card:active{transform:translateY(-4px) scale(1.03);box-shadow:0 10px 26px rgba(0,0,0,.28)}
-.card .emoji{font-size:46px;line-height:1}
-.card .label{font-size:17px;font-weight:800;color:#333}
-.card.pulse{animation:pulse .4s ease}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
-.color-circle{width:62px;height:62px;border-radius:50%;border:3px solid #e0e0e0;box-shadow:inset 0 -5px 10px rgba(0,0,0,.18)}
-.image-selector{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px;max-width:900px;margin:0 auto;-webkit-overflow-scrolling:touch}
-.image-selector::-webkit-scrollbar{height:6px}
-.image-selector::-webkit-scrollbar-thumb{background:rgba(255,255,255,.5);border-radius:3px}
-.image-thumb{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 8px 8px;border:2px solid rgba(255,255,255,.5);border-radius:16px;background:rgba(255,255,255,.28);color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;transition:all .2s;backdrop-filter:blur(6px);min-width:84px}
-.image-thumb.selected{background:#fff;color:#333;border-color:#fff;transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,.25)}
-.thumb-preview{width:68px;height:48px;border-radius:10px;background:#fff;overflow:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.08);padding:2px}
-.thumb-preview svg{width:100%;height:100%;display:block}
-.coloring-area{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:10px;box-shadow:0 8px 32px rgba(0,0,0,.2)}
-#coloring-svg{width:100%;height:auto;display:block;border-radius:12px}
-#coloring-svg .colorable{cursor:pointer;transition:fill .15s}
-#coloring-svg .colorable:hover{filter:brightness(.93)}
-.palette{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px 8px 6px;max-width:680px;margin:0 auto}
-.swatch{width:42px;height:42px;border-radius:50%;border:3px solid #d0d0d0;cursor:pointer;padding:0;transition:transform .2s,border-color .2s,box-shadow .2s}
-.swatch.selected{transform:scale(1.22);border-color:#333;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
-.hint{text-align:center;color:#fff;font-size:16px;margin-top:8px;text-shadow:0 2px 6px rgba(0,0,0,.35);font-weight:700}
-.reset-btn{display:block;margin:10px auto 26px;padding:11px 28px;border:none;border-radius:16px;background:#ff6b6b;color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(0,0,0,.2)}
-@media (max-width:400px){
-.grid{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:10px}
-.card{min-height:115px;padding:14px 6px}
-.card .emoji{font-size:38px}
-.card .label{font-size:15px}
-.swatch{width:36px;height:36px}
-.color-circle{width:52px;height:52px}
-}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    min-height:100vh;color:#333;user-select:none;overflow-x:hidden;
+  }
+  .screen{display:none;min-height:100vh;padding:14px;animation:fadeIn .35s ease}
+  .screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ================= الشاشة الرئيسية ================= */
+  #home{
+    display:none;flex-direction:column;justify-content:flex-end;
+    padding:0;min-height:100vh;position:relative;overflow:hidden;
+    background-image:
+      linear-gradient(to bottom, rgba(20,10,50,0.05) 0%, rgba(20,10,50,0.15) 45%, rgba(20,10,50,0.82) 100%),
+      url('jojo.jpg'),
+      linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    background-size:cover, cover, cover;
+    background-position:center, center 20%, center;
+    background-repeat:no-repeat;
+  }
+  #home.active{display:flex}
+
+  .home-bottom{
+    width:100%;
+    padding:14px 14px 22px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .home-greeting{
+    text-align:center;
+    color:#fff;
+    text-shadow:0 3px 14px rgba(0,0,0,.75), 0 0 2px #000;
+    margin-bottom:2px;
+  }
+  .home-greeting h1{
+    font-size:clamp(22px,5.5vw,32px);
+    font-weight:900;
+    line-height:1.2;
+    letter-spacing:.2px;
+  }
+  .home-greeting p{
+    font-size:clamp(15px,4vw,20px);
+    font-weight:700;
+    opacity:.95;
+    margin-top:2px;
+  }
+
+  .menu{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    width:100%;
+    max-width:520px;
+  }
+  .menu-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:14px 6px;border:none;border-radius:20px;
+    font-size:clamp(14px,3.8vw,18px);font-weight:800;color:#fff;
+    cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);
+    transition:transform .18s, box-shadow .18s;
+    font-family:inherit;
+    backdrop-filter:blur(4px);
+    border:1.5px solid rgba(255,255,255,.35);
+  }
+  .menu-btn:hover,.menu-btn:active{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .menu-btn .emoji{font-size:clamp(26px,7vw,34px);line-height:1}
+  .animals-btn{background:linear-gradient(135deg,#ff9a56,#ff6b6b)}
+  .colors-btn{background:linear-gradient(135deg,#56ccf2,#2f80ed)}
+  .coloring-btn{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}
+
+  /* ================= الهيدر ================= */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:900px;margin:0 auto 14px;gap:12px;flex-wrap:wrap;width:100%;
+  }
+  header h2{font-size:clamp(20px,5vw,30px);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);font-weight:900}
+  .back-btn{
+    background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.55);
+    color:#fff;padding:9px 18px;border-radius:16px;font-size:16px;font-weight:800;
+    cursor:pointer;font-family:inherit;backdrop-filter:blur(6px);
+    transition:background .2s,transform .15s;
+  }
+  .back-btn:hover,.back-btn:active{background:rgba(255,255,255,.42);transform:scale(1.05)}
+
+  /* ================= الشبكات والبطاقات ================= */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));
+    gap:12px;max-width:900px;margin:0 auto;padding-bottom:30px;
+  }
+  .card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    padding:14px 6px;border:none;border-radius:20px;background:#fff;cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+    transition:transform .18s,box-shadow .18s;font-family:inherit;min-height:118px;
+  }
+  .card:hover,.card:active{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .card .emoji{font-size:44px;line-height:1}
+  .card .label{font-size:15px;font-weight:800;color:#333;text-align:center;line-height:1.2}
+  .card .sub{font-size:11px;font-weight:700;color:#888;direction:ltr;font-family:Arial,sans-serif}
+  .card.pulse{animation:pulse .35s ease}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+  .color-circle{
+    width:56px;height:56px;border-radius:50%;
+    border:3px solid #e2e2e2;
+    box-shadow:inset 0 -6px 12px rgba(0,0,0,.22), inset 0 4px 8px rgba(255,255,255,.35);
+  }
+
+  /* ================= شريط اختيار رسومات التلوين ================= */
+  .image-selector{
+    display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px;
+    max-width:900px;margin:0 auto;-webkit-overflow-scrolling:touch;
+  }
+  .image-selector::-webkit-scrollbar{height:6px}
+  .image-selector::-webkit-scrollbar-thumb{background:rgba(255,255,255,.5);border-radius:3px}
+  .image-thumb{
+    flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:6px 8px 8px;border:2px solid rgba(255,255,255,.55);border-radius:16px;
+    background:rgba(255,255,255,.25);color:#fff;font-family:inherit;font-weight:800;
+    font-size:12px;cursor:pointer;transition:all .18s;backdrop-filter:blur(6px);min-width:82px;
+  }
+  .image-thumb.selected{
+    background:#fff;color:#333;border-color:#fff;
+    transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,.25);
+  }
+  .thumb-preview{
+    width:66px;height:46px;border-radius:9px;background:#fff;overflow:hidden;
+    pointer-events:none;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(0,0,0,.1);padding:2px;
+  }
+  .thumb-preview svg{width:100%;height:100%;display:block}
+
+  /* ================= التلوين ================= */
+  .coloring-area{
+    max-width:640px;margin:0 auto;background:#fff;border-radius:20px;
+    padding:10px;box-shadow:0 8px 32px rgba(0,0,0,.22);
+  }
+  #coloring-svg{width:100%;height:auto;display:block;border-radius:12px}
+  #coloring-svg .colorable{cursor:pointer;transition:fill .15s}
+  #coloring-svg .colorable:hover{filter:brightness(.94)}
+
+  .palette{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:7px;
+    padding:14px 6px 4px;max-width:680px;margin:0 auto;
+  }
+  .swatch{
+    width:40px;height:40px;border-radius:50%;border:3px solid #d0d0d0;
+    cursor:pointer;padding:0;transition:transform .18s,border-color .18s,box-shadow .18s;
+  }
+  .swatch.selected{
+    transform:scale(1.24);border-color:#333;
+    box-shadow:0 0 0 3px rgba(255,255,255,.9);
+  }
+  .hint{
+    text-align:center;color:#fff;font-size:15px;margin-top:8px;
+    text-shadow:0 2px 6px rgba(0,0,0,.4);font-weight:700;
+  }
+  .reset-btn{
+    display:block;margin:10px auto 26px;padding:11px 28px;border:none;
+    border-radius:16px;background:#ff6b6b;color:#fff;font-size:17px;
+    font-weight:800;cursor:pointer;font-family:inherit;
+    box-shadow:0 4px 16px rgba(0,0,0,.22);
+    transition:transform .2s;
+  }
+  .reset-btn:hover,.reset-btn:active{transform:translateY(-2px) scale(1.04)}
+
+  @media (max-width:400px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}
+    .card{min-height:104px;padding:12px 5px}
+    .card .emoji{font-size:36px}
+    .card .label{font-size:13px}
+    .card .sub{font-size:10px}
+    .swatch{width:36px;height:36px}
+    .color-circle{width:48px;height:48px}
+  }
 </style>
 </head>
 <body>
 <div id="app">
+
+  <!-- ================= الرئيسية ================= -->
   <section id="home" class="screen active">
-    <div class="home-card">
-      <h1>🎀 مرحباً يا جوجو 🎀</h1>
-      <p>تحبي تلعبي إيه؟</p>
+    <div class="home-bottom">
+      <div class="home-greeting">
+        <h1>🎀 مرحباً يا جوجو 🎀</h1>
+        <p>تحبي تلعبي إيه؟</p>
+      </div>
       <div class="menu">
-        <button class="menu-btn animals-btn" data-target="animals"><span class="emoji">🐘</span><span>الحيوانات</span></button>
-        <button class="menu-btn colors-btn" data-target="colors"><span class="emoji">🌈</span><span>الألوان</span></button>
-        <button class="menu-btn coloring-btn" data-target="coloring"><span class="emoji">🖍️</span><span>التلوين</span></button>
+        <button class="menu-btn animals-btn" data-target="animals">
+          <span class="emoji">🐘</span><span>الحيوانات</span>
+        </button>
+        <button class="menu-btn colors-btn" data-target="colors">
+          <span class="emoji">🌈</span><span>الألوان</span>
+        </button>
+        <button class="menu-btn coloring-btn" data-target="coloring">
+          <span class="emoji">🖍️</span><span>التلوين</span>
+        </button>
       </div>
     </div>
   </section>
+
+  <!-- ================= الحيوانات ================= -->
   <section id="animals" class="screen">
-    <header><button class="back-btn" data-target="home">⬅ رجوع</button><h2>🐾 الحيوانات 🐾</h2></header>
+    <header>
+      <button class="back-btn" data-target="home">⬅ رجوع</button>
+      <h2>🐾 الحيوانات 🐾</h2>
+    </header>
     <div id="animals-grid" class="grid"></div>
   </section>
+
+  <!-- ================= الألوان ================= -->
   <section id="colors" class="screen">
-    <header><button class="back-btn" data-target="home">⬅ رجوع</button><h2>🎨 الألوان 🎨</h2></header>
+    <header>
+      <button class="back-btn" data-target="home">⬅ رجوع</button>
+      <h2>🎨 الألوان 🎨</h2>
+    </header>
     <div id="colors-grid" class="grid"></div>
   </section>
+
+  <!-- ================= التلوين ================= -->
   <section id="coloring" class="screen">
-    <header><button class="back-btn" data-target="home">⬅ رجوع</button><h2>🖍️ التلوين 🖍️</h2></header>
+    <header>
+      <button class="back-btn" data-target="home">⬅ رجوع</button>
+      <h2>🖍️ التلوين 🖍️</h2>
+    </header>
     <div id="image-selector" class="image-selector"></div>
     <div class="coloring-area">
       <svg viewBox="0 0 300 220" id="coloring-svg" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -92,64 +240,464 @@ header h2{font-size:clamp(22px,5vw,32px);color:#fff;text-shadow:0 2px 8px rgba(0
     <p class="hint">اختاري صورة ولوناً ثم اضغطي على الرسمة 🎨</p>
     <button id="reset-coloring" class="reset-btn">🔄 مسح التلوين</button>
   </section>
+
 </div>
+
 <script>
-(function(){
-'use strict';
-var animals=[
-{emoji:'🐱',name:'قِطَّة'},{emoji:'🐶',name:'كَلب'},{emoji:'🐦',name:'طائِر'},{emoji:'🐟',name:'سَمَكة'},
-{emoji:'🦁',name:'أَسَد'},{emoji:'🐘',name:'فيل'},{emoji:'🐮',name:'بَقَرة'},{emoji:'🐔',name:'دَجاجة'},
-{emoji:'🐰',name:'أَرنَب'},{emoji:'🐸',name:'ضِفدَع'},{emoji:'🐻',name:'دُبّ'},{emoji:'🐴',name:'حِصان'},
-{emoji:'🦒',name:'زَرافة'},{emoji:'🐝',name:'نَحلة'},{emoji:'🐢',name:'سُلحفاة'},{emoji:'🦋',name:'فَراشة'}
-];
-var colors=[
-{hex:'#e53935',name:'أَحمَر'},{hex:'#1e88e5',name:'أَزرَق'},{hex:'#43a047',name:'أَخضَر'},
-{hex:'#fdd835',name:'أَصفَر'},{hex:'#fb8c00',name:'بُرتُقالي'},{hex:'#8e24aa',name:'بَنَفسَجي'},
-{hex:'#000000',name:'أَسوَد'},{hex:'#ffffff',name:'أَبيَض'},{hex:'#6d4c41',name:'بُنّي'},{hex:'#ec407a',name:'وَردي'}
-];
-var paletteColors=[
-{hex:'#e53935',name:'أَحمَر'},{hex:'#d81b60',name:'وَردي'},{hex:'#ec407a',name:'وَردي'},{hex:'#8e24aa',name:'بَنَفسَجي'},
-{hex:'#5e35b1',name:'بَنَفسَجي'},{hex:'#3949ab',name:'أَزرَق'},{hex:'#1e88e5',name:'أَزرَق'},{hex:'#039be5',name:'أَزرَق'},
-{hex:'#00acc1',name:'أَزرَق'},{hex:'#00897b',name:'أَخضَر'},{hex:'#43a047',name:'أَخضَر'},{hex:'#7cb342',name:'أَخضَر'},
-{hex:'#c0ca33',name:'أَصفَر'},{hex:'#fdd835',name:'أَصفَر'},{hex:'#ffb300',name:'بُرتُقالي'},{hex:'#fb8c00',name:'بُرتُقالي'},
-{hex:'#f4511e',name:'بُرتُقالي'},{hex:'#6d4c41',name:'بُنّي'},{hex:'#757575',name:'رَمادي'},{hex:'#000000',name:'أَسوَد'},
-{hex:'#ffffff',name:'أَبيَض'}
-];
-function sh(el){return '<'+el+' class="colorable" fill="#ffffff" stroke="#333" stroke-width="3" ';}
-var drawings=[
-{name:'البَيت',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('circle')+'cx="255" cy="40" r="24"/>'+sh('rect')+'x="85" y="100" width="120" height="85"/>'+sh('polygon')+'points="70,100 145,45 220,100"/>'+sh('rect')+'x="130" y="135" width="30" height="50"/>'+sh('rect')+'x="95" y="115" width="25" height="25"/>'+sh('rect')+'x="170" y="115" width="25" height="25"/>'},
-{name:'الزَهرة',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+'<line x1="150" y1="210" x2="150" y2="110" stroke="#333" stroke-width="4"/>'+sh('circle')+'cx="150" cy="75" r="26"/>'+sh('circle')+'cx="150" cy="40" r="20"/>'+sh('circle')+'cx="185" cy="60" r="20"/>'+sh('circle')+'cx="115" cy="60" r="20"/>'+sh('circle')+'cx="172" cy="95" r="20"/>'+sh('circle')+'cx="128" cy="95" r="20"/>'+sh('circle')+'cx="150" cy="75" r="13"/>'+sh('ellipse')+'cx="120" cy="150" rx="24" ry="11" transform="rotate(-30 120 150)"/>'+sh('ellipse')+'cx="180" cy="165" rx="24" ry="11" transform="rotate(30 180 165)"/>'},
-{name:'السَمَكة',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('ellipse')+'cx="145" cy="110" rx="70" ry="45"/>'+sh('polygon')+'points="205,110 265,65 265,155"/>'+sh('polygon')+'points="135,68 165,35 175,68"/>'+sh('polygon')+'points="120,150 155,180 160,150"/>'+sh('circle')+'cx="110" cy="98" r="11"/>'+sh('circle')+'cx="55" cy="65" r="9"/>'+sh('circle')+'cx="38" cy="95" r="6"/>'},
-{name:'الفَراشة',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('ellipse')+'cx="105" cy="80" rx="48" ry="38"/>'+sh('ellipse')+'cx="195" cy="80" rx="48" ry="38"/>'+sh('ellipse')+'cx="115" cy="145" rx="36" ry="30"/>'+sh('ellipse')+'cx="185" cy="145" rx="36" ry="30"/>'+sh('ellipse')+'cx="150" cy="112" rx="11" ry="48"/>'+'<line x1="150" y1="65" x2="130" y2="35" stroke="#333" stroke-width="3"/>'+'<line x1="150" y1="65" x2="170" y2="35" stroke="#333" stroke-width="3"/>'},
-{name:'القِطَّة',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('ellipse')+'cx="150" cy="155" rx="60" ry="50"/>'+sh('circle')+'cx="150" cy="85" r="45"/>'+sh('polygon')+'points="115,55 110,18 140,48"/>'+sh('polygon')+'points="185,55 190,18 160,48"/>'+sh('circle')+'cx="135" cy="80" r="5"/>'+sh('circle')+'cx="165" cy="80" r="5"/>'+sh('polygon')+'points="143,95 157,95 150,104"/>'+sh('ellipse')+'cx="235" cy="165" rx="28" ry="12" transform="rotate(35 235 165)"/>'},
-{name:'الشَمس',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('circle')+'cx="150" cy="105" r="48"/>'+sh('polygon')+'points="150,20 135,45 165,45"/>'+sh('polygon')+'points="150,190 135,165 165,165"/>'+sh('polygon')+'points="65,105 90,90 90,120"/>'+sh('polygon')+'points="235,105 210,90 210,120"/>'+sh('polygon')+'points="90,45 112,55 102,72"/>'+sh('polygon')+'points="210,45 188,55 198,72"/>'+sh('polygon')+'points="90,165 102,138 112,155"/>'+sh('polygon')+'points="210,165 198,138 188,155"/>'+sh('g')+'><circle cx="55" cy="45" r="16"/><circle cx="80" cy="40" r="20"/><circle cx="100" cy="48" r="14"/></g>'},
-{name:'العَرَبيَّة',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('rect')+'x="35" y="105" width="230" height="58" rx="16"/>'+sh('polygon')+'points="85,105 110,62 195,62 220,105"/>'+sh('rect')+'x="115" y="72" width="35" height="28" rx="4"/>'+sh('rect')+'x="160" y="72" width="35" height="28" rx="4"/>'+sh('circle')+'cx="90" cy="168" r="24"/>'+sh('circle')+'cx="215" cy="168" r="24"/>'+sh('circle')+'cx="90" cy="168" r="10"/>'+sh('circle')+'cx="215" cy="168" r="10"/>'},
-{name:'البَالون',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('ellipse')+'cx="150" cy="85" rx="48" ry="58"/>'+sh('polygon')+'points="140,142 160,142 150,156"/>'+'<path d="M150,156 Q165,185 145,212" fill="none" stroke="#333" stroke-width="3"/>'+sh('ellipse')+'cx="82" cy="105" rx="28" ry="34"/>'+sh('polygon')+'points="76,138 88,138 82,148"/>'+sh('ellipse')+'cx="220" cy="115" rx="28" ry="34"/>'+sh('polygon')+'points="214,148 226,148 220,158"/>'},
-{name:'الآيس كريم',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('polygon')+'points="115,110 185,110 150,205"/>'+sh('circle')+'cx="150" cy="85" r="38"/>'+sh('circle')+'cx="122" cy="105" r="25"/>'+sh('circle')+'cx="178" cy="105" r="25"/>'+sh('circle')+'cx="150" cy="42" r="14"/>'},
-{name:'النَّجمَة',svg:sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+sh('polygon')+'points="150,35 176,92 238,100 192,144 204,205 150,174 96,205 108,144 62,100 124,92"/>'+sh('circle')+'cx="60" cy="50" r="18"/>'+sh('circle')+'cx="245" cy="55" r="14"/>'+sh('circle')+'cx="245" cy="175" r="16"/>'}
-];
-var arabicVoice=null,speechSupported=typeof window.speechSynthesis!=='undefined';
-function loadVoices(){if(!speechSupported)return;var v=window.speechSynthesis.getVoices()||[];arabicVoice=v.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ar')===0})||null;}
-if(speechSupported){window.speechSynthesis.onvoiceschanged=loadVoices;loadVoices();setTimeout(loadVoices,400);}
-function speak(t){if(!speechSupported)return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;u.pitch=1.15;u.volume=1;if(arabicVoice)u.voice=arabicVoice;window.speechSynthesis.speak(u);}catch(e){}}
-var audioCtx=null;
-function ensureAudio(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}catch(e){return null;}}
-function playClick(){try{var c=ensureAudio();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.frequency.value=750;o.type='sine';g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.14);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.15);}catch(e){}}
-function showScreen(id){var s=document.querySelectorAll('.screen');for(var i=0;i<s.length;i++)s[i].classList.remove('active');var t=document.getElementById(id);if(t)t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-target]').forEach(function(b){b.addEventListener('click',function(){ensureAudio();playClick();if(b.getAttribute('data-target')==='home'&&speechSupported){try{window.speechSynthesis.cancel();}catch(e){}}showScreen(b.getAttribute('data-target'));});});
-var ag=document.getElementById('animals-grid');
-animals.forEach(function(a){var el=document.createElement('button');el.className='card';el.innerHTML='<span class="emoji">'+a.emoji+'</span><span class="label">'+a.name+'</span>';el.addEventListener('click',function(){ensureAudio();playClick();speak(a.name);el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');});ag.appendChild(el);});
-var cg=document.getElementById('colors-grid');
-colors.forEach(function(c){var el=document.createElement('button');el.className='card';el.innerHTML='<span class="color-circle" style="background:'+c.hex+'"></span><span class="label">'+c.name+'</span>';el.addEventListener('click',function(){ensureAudio();playClick();speak(c.name);el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');});cg.appendChild(el);});
-var currentColor='#e53935',currentDrawing=0,pe=document.getElementById('palette'),se=document.getElementById('image-selector'),svgEl=document.getElementById('coloring-svg');
-function renderDrawing(i){currentDrawing=i;svgEl.innerHTML=drawings[i].svg;var th=se.querySelectorAll('.image-thumb');th.forEach(function(t,idx){t.classList.toggle('selected',idx===i);});}
-drawings.forEach(function(d,i){var b=document.createElement('button');b.className='image-thumb'+(i===0?' selected':'');b.innerHTML='<div class="thumb-preview"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">'+d.svg+'</svg></div><span>'+d.name+'</span>';b.addEventListener('click',function(){ensureAudio();playClick();renderDrawing(i);speak(d.name);});se.appendChild(b);});
-renderDrawing(0);
-paletteColors.forEach(function(c){var s=document.createElement('button');s.className='swatch';s.style.background=c.hex;s.title=c.name;if(c.hex.toLowerCase()===currentColor.toLowerCase())s.classList.add('selected');s.addEventListener('click',function(){ensureAudio();currentColor=c.hex;playClick();speak(c.name);document.querySelectorAll('.swatch').forEach(function(x){x.classList.remove('selected');});s.classList.add('selected');});pe.appendChild(s);});
-svgEl.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('.colorable'):null;if(!t)return;if(t.tagName.toLowerCase()==='g'){t.querySelectorAll('circle,rect,polygon,ellipse').forEach(function(c){c.setAttribute('fill',currentColor);});}else{t.setAttribute('fill',currentColor);}ensureAudio();playClick();var k=paletteColors.find(function(c){return c.hex.toLowerCase()===currentColor.toLowerCase();});if(k)speak(k.name);});
-document.getElementById('reset-coloring').addEventListener('click',function(){ensureAudio();playClick();renderDrawing(currentDrawing);speak('مَسحنا الرسمة');});
-var greeted=false;
-document.addEventListener('click',function(){ensureAudio();if(greeted)return;greeted=true;setTimeout(function(){speak('أهلاً يا جوجو، تحبي تلعبي إيه؟');},200);},{once:true});
+(function () {
+  'use strict';
+
+  /* =====================================================
+     بيانات الحيوانات (36 حيوان) - عربي + إنجليزي
+     ===================================================== */
+  var animals = [
+    { emoji:'🐱', ar:'قِطَّة', en:'Cat' },
+    { emoji:'🐶', ar:'كَلب', en:'Dog' },
+    { emoji:'🐦', ar:'طائِر', en:'Bird' },
+    { emoji:'🐟', ar:'سَمَكة', en:'Fish' },
+    { emoji:'🦁', ar:'أَسَد', en:'Lion' },
+    { emoji:'🐘', ar:'فيل', en:'Elephant' },
+    { emoji:'🐮', ar:'بَقَرة', en:'Cow' },
+    { emoji:'🐔', ar:'دَجاجة', en:'Chicken' },
+    { emoji:'🐰', ar:'أَرنَب', en:'Rabbit' },
+    { emoji:'🐸', ar:'ضِفدَع', en:'Frog' },
+    { emoji:'🐻', ar:'دُبّ', en:'Bear' },
+    { emoji:'🐴', ar:'حِصان', en:'Horse' },
+    { emoji:'🦒', ar:'زَرافة', en:'Giraffe' },
+    { emoji:'🐝', ar:'نَحلة', en:'Bee' },
+    { emoji:'🐢', ar:'سُلحفاة', en:'Turtle' },
+    { emoji:'🦋', ar:'فَراشة', en:'Butterfly' },
+    { emoji:'🐑', ar:'خَروف', en:'Sheep' },
+    { emoji:'🐐', ar:'ماعِز', en:'Goat' },
+    { emoji:'🦆', ar:'بَطَّة', en:'Duck' },
+    { emoji:'🦉', ar:'بُومَة', en:'Owl' },
+    { emoji:'🐧', ar:'بَطريق', en:'Penguin' },
+    { emoji:'🐬', ar:'دَلفين', en:'Dolphin' },
+    { emoji:'🐳', ar:'حُوت', en:'Whale' },
+    { emoji:'🐙', ar:'أُخطُبوط', en:'Octopus' },
+    { emoji:'🦀', ar:'سَلطعون', en:'Crab' },
+    { emoji:'🦓', ar:'حِمار وَحشي', en:'Zebra' },
+    { emoji:'🐪', ar:'جَمَل', en:'Camel' },
+    { emoji:'🦊', ar:'ثَعلَب', en:'Fox' },
+    { emoji:'🐺', ar:'ذِئب', en:'Wolf' },
+    { emoji:'🐵', ar:'قِرد', en:'Monkey' },
+    { emoji:'🦌', ar:'غَزال', en:'Deer' },
+    { emoji:'🐿️', ar:'سِنجاب', en:'Squirrel' },
+    { emoji:'🦔', ar:'قُنفُذ', en:'Hedgehog' },
+    { emoji:'🐊', ar:'تِمساح', en:'Crocodile' },
+    { emoji:'🦜', ar:'بَبغاء', en:'Parrot' },
+    { emoji:'🐞', ar:'دُعسوقة', en:'Ladybug' }
+  ];
+
+  /* =====================================================
+     بيانات الألوان (20 لون) - عربي + إنجليزي
+     ===================================================== */
+  var colors = [
+    { hex:'#e53935', ar:'أَحمَر', en:'Red' },
+    { hex:'#1e88e5', ar:'أَزرَق', en:'Blue' },
+    { hex:'#43a047', ar:'أَخضَر', en:'Green' },
+    { hex:'#fdd835', ar:'أَصفَر', en:'Yellow' },
+    { hex:'#fb8c00', ar:'بُرتُقالي', en:'Orange' },
+    { hex:'#8e24aa', ar:'بَنَفسَجي', en:'Purple' },
+    { hex:'#ec407a', ar:'وَردي', en:'Pink' },
+    { hex:'#6d4c41', ar:'بُنّي', en:'Brown' },
+    { hex:'#000000', ar:'أَسوَد', en:'Black' },
+    { hex:'#ffffff', ar:'أَبيَض', en:'White' },
+    { hex:'#757575', ar:'رَمادي', en:'Gray' },
+    { hex:'#00acc1', ar:'سَماوي', en:'Cyan' },
+    { hex:'#00897b', ar:'أَخضَر مُزهِر', en:'Teal' },
+    { hex:'#3949ab', ar:'كَحلي', en:'Navy' },
+    { hex:'#d81b60', ar:'تُفاحي', en:'Magenta' },
+    { hex:'#c0ca33', ar:'لَيموني', en:'Lime' },
+    { hex:'#f4511e', ar:'قِرمُزي', en:'Coral' },
+    { hex:'#b39ddb', ar:'لَيلَكي', en:'Lavender' },
+    { hex:'#ff80ab', ar:'وَردي فاتِح', en:'Light Pink' },
+    { hex:'#a5d6a7', ar:'أَخضَر فاتِح', en:'Light Green' }
+  ];
+
+  /* =====================================================
+     لوحة ألوان التلوين (28 لون) - عربي + إنجليزي
+     ===================================================== */
+  var paletteColors = [
+    { hex:'#e53935', ar:'أَحمَر', en:'Red' },
+    { hex:'#d81b60', ar:'تُفاحي', en:'Magenta' },
+    { hex:'#ec407a', ar:'وَردي', en:'Pink' },
+    { hex:'#ff80ab', ar:'وَردي فاتِح', en:'Light Pink' },
+    { hex:'#8e24aa', ar:'بَنَفسَجي', en:'Purple' },
+    { hex:'#5e35b1', ar:'بَنَفسَجي غامِق', en:'Deep Purple' },
+    { hex:'#b39ddb', ar:'لَيلَكي', en:'Lavender' },
+    { hex:'#3949ab', ar:'كَحلي', en:'Navy' },
+    { hex:'#1e88e5', ar:'أَزرَق', en:'Blue' },
+    { hex:'#039be5', ar:'أَزرَق فاتِح', en:'Light Blue' },
+    { hex:'#00acc1', ar:'سَماوي', en:'Cyan' },
+    { hex:'#80deea', ar:'سَماوي فاتِح', en:'Light Cyan' },
+    { hex:'#00897b', ar:'أَخضَر مُزهِر', en:'Teal' },
+    { hex:'#43a047', ar:'أَخضَر', en:'Green' },
+    { hex:'#7cb342', ar:'أَخضَر فاتِح', en:'Light Green' },
+    { hex:'#a5d6a7', ar:'أَخضَر باهِت', en:'Mint' },
+    { hex:'#c0ca33', ar:'لَيموني', en:'Lime' },
+    { hex:'#fdd835', ar:'أَصفَر', en:'Yellow' },
+    { hex:'#ffb300', ar:'أَصفَر ذَهَبي', en:'Gold' },
+    { hex:'#fb8c00', ar:'بُرتُقالي', en:'Orange' },
+    { hex:'#f4511e', ar:'قِرمُزي', en:'Coral' },
+    { hex:'#6d4c41', ar:'بُنّي', en:'Brown' },
+    { hex:'#a1887f', ar:'بُنّي فاتِح', en:'Light Brown' },
+    { hex:'#757575', ar:'رَمادي', en:'Gray' },
+    { hex:'#000000', ar:'أَسوَد', en:'Black' },
+    { hex:'#ffffff', ar:'أَبيَض', en:'White' },
+    { hex:'#ffd1dc', ar:'وَردي باستيل', en:'Pastel Pink' },
+    { hex:'#c5e1a5', ar:'أَخضَر باستيل', en:'Pastel Green' }
+  ];
+
+  /* =====================================================
+     رسمات التلوين (10 رسمات)
+     ===================================================== */
+  function sh(el){ return '<'+el+' class="colorable" fill="#ffffff" stroke="#333" stroke-width="3" '; }
+
+  var drawings = [
+    { name:'البَيت', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('circle')+'cx="255" cy="40" r="24"/>'+
+      sh('rect')+'x="85" y="100" width="120" height="85"/>'+
+      sh('polygon')+'points="70,100 145,45 220,100"/>'+
+      sh('rect')+'x="130" y="135" width="30" height="50"/>'+
+      sh('rect')+'x="95" y="115" width="25" height="25"/>'+
+      sh('rect')+'x="170" y="115" width="25" height="25"/>'
+    },
+    { name:'الزَهرة', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      '<line x1="150" y1="210" x2="150" y2="110" stroke="#333" stroke-width="4"/>'+
+      sh('circle')+'cx="150" cy="75" r="26"/>'+
+      sh('circle')+'cx="150" cy="40" r="20"/>'+
+      sh('circle')+'cx="185" cy="60" r="20"/>'+
+      sh('circle')+'cx="115" cy="60" r="20"/>'+
+      sh('circle')+'cx="172" cy="95" r="20"/>'+
+      sh('circle')+'cx="128" cy="95" r="20"/>'+
+      sh('circle')+'cx="150" cy="75" r="13"/>'+
+      sh('ellipse')+'cx="120" cy="150" rx="24" ry="11" transform="rotate(-30 120 150)"/>'+
+      sh('ellipse')+'cx="180" cy="165" rx="24" ry="11" transform="rotate(30 180 165)"/>'
+    },
+    { name:'السَمَكة', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('ellipse')+'cx="145" cy="110" rx="70" ry="45"/>'+
+      sh('polygon')+'points="205,110 265,65 265,155"/>'+
+      sh('polygon')+'points="135,68 165,35 175,68"/>'+
+      sh('polygon')+'points="120,150 155,180 160,150"/>'+
+      sh('circle')+'cx="110" cy="98" r="11"/>'+
+      sh('circle')+'cx="55" cy="65" r="9"/>'+
+      sh('circle')+'cx="38" cy="95" r="6"/>'
+    },
+    { name:'الفَراشة', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('ellipse')+'cx="105" cy="80" rx="48" ry="38"/>'+
+      sh('ellipse')+'cx="195" cy="80" rx="48" ry="38"/>'+
+      sh('ellipse')+'cx="115" cy="145" rx="36" ry="30"/>'+
+      sh('ellipse')+'cx="185" cy="145" rx="36" ry="30"/>'+
+      sh('ellipse')+'cx="150" cy="112" rx="11" ry="48"/>'+
+      '<line x1="150" y1="65" x2="130" y2="35" stroke="#333" stroke-width="3"/>'+
+      '<line x1="150" y1="65" x2="170" y2="35" stroke="#333" stroke-width="3"/>'
+    },
+    { name:'القِطَّة', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('ellipse')+'cx="150" cy="155" rx="60" ry="50"/>'+
+      sh('circle')+'cx="150" cy="85" r="45"/>'+
+      sh('polygon')+'points="115,55 110,18 140,48"/>'+
+      sh('polygon')+'points="185,55 190,18 160,48"/>'+
+      sh('circle')+'cx="135" cy="80" r="5"/>'+
+      sh('circle')+'cx="165" cy="80" r="5"/>'+
+      sh('polygon')+'points="143,95 157,95 150,104"/>'+
+      sh('ellipse')+'cx="235" cy="165" rx="28" ry="12" transform="rotate(35 235 165)"/>'
+    },
+    { name:'الشَمس', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('circle')+'cx="150" cy="105" r="48"/>'+
+      sh('polygon')+'points="150,20 135,45 165,45"/>'+
+      sh('polygon')+'points="150,190 135,165 165,165"/>'+
+      sh('polygon')+'points="65,105 90,90 90,120"/>'+
+      sh('polygon')+'points="235,105 210,90 210,120"/>'+
+      sh('polygon')+'points="90,45 112,55 102,72"/>'+
+      sh('polygon')+'points="210,45 188,55 198,72"/>'+
+      sh('polygon')+'points="90,165 102,138 112,155"/>'+
+      sh('polygon')+'points="210,165 198,138 188,155"/>'+
+      sh('g')+'><circle cx="55" cy="45" r="16"/><circle cx="80" cy="40" r="20"/><circle cx="100" cy="48" r="14"/></g>'
+    },
+    { name:'العَرَبيَّة', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('rect')+'x="35" y="105" width="230" height="58" rx="16"/>'+
+      sh('polygon')+'points="85,105 110,62 195,62 220,105"/>'+
+      sh('rect')+'x="115" y="72" width="35" height="28" rx="4"/>'+
+      sh('rect')+'x="160" y="72" width="35" height="28" rx="4"/>'+
+      sh('circle')+'cx="90" cy="168" r="24"/>'+
+      sh('circle')+'cx="215" cy="168" r="24"/>'+
+      sh('circle')+'cx="90" cy="168" r="10"/>'+
+      sh('circle')+'cx="215" cy="168" r="10"/>'
+    },
+    { name:'البَالون', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('ellipse')+'cx="150" cy="85" rx="48" ry="58"/>'+
+      sh('polygon')+'points="140,142 160,142 150,156"/>'+
+      '<path d="M150,156 Q165,185 145,212" fill="none" stroke="#333" stroke-width="3"/>'+
+      sh('ellipse')+'cx="82" cy="105" rx="28" ry="34"/>'+
+      sh('polygon')+'points="76,138 88,138 82,148"/>'+
+      sh('ellipse')+'cx="220" cy="115" rx="28" ry="34"/>'+
+      sh('polygon')+'points="214,148 226,148 220,158"/>'
+    },
+    { name:'الآيس كريم', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('polygon')+'points="115,110 185,110 150,205"/>'+
+      sh('circle')+'cx="150" cy="85" r="38"/>'+
+      sh('circle')+'cx="122" cy="105" r="25"/>'+
+      sh('circle')+'cx="178" cy="105" r="25"/>'+
+      sh('circle')+'cx="150" cy="42" r="14"/>'
+    },
+    { name:'النَّجمَة', svg:
+      sh('rect')+'x="0" y="0" width="300" height="220" rx="12"/>'+
+      sh('polygon')+'points="150,35 176,92 238,100 192,144 204,205 150,174 96,205 108,144 62,100 124,92"/>'+
+      sh('circle')+'cx="60" cy="50" r="18"/>'+
+      sh('circle')+'cx="245" cy="55" r="14"/>'+
+      sh('circle')+'cx="245" cy="175" r="16"/>'
+    }
+  ];
+
+  /* =====================================================
+     محرك الصوت - جودة عالية + عربي + إنجليزي
+     ===================================================== */
+  var speechSupported = typeof window.speechSynthesis !== 'undefined';
+  var arabicVoice = null;
+  var englishVoice = null;
+
+  function pickBestVoice(voices, langPrefix) {
+    var matches = voices.filter(function (v) {
+      return v.lang && v.lang.toLowerCase().indexOf(langPrefix) === 0;
+    });
+    if (!matches.length) return null;
+    // أفضل صوت محلي عالي الجودة
+    var local = matches.find(function (v) { return v.localService; });
+    return local || matches[0];
+  }
+
+  function loadVoices() {
+    if (!speechSupported) return;
+    var voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return;
+    arabicVoice  = pickBestVoice(voices, 'ar');
+    englishVoice = pickBestVoice(voices, 'en');
+  }
+
+  if (speechSupported) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+    setTimeout(loadVoices, 300);
+    setTimeout(loadVoices, 1000);
+  }
+
+  // طابور النطق (عربي ثم إنجليزي)
+  var speechQueue = [];
+
+  function speakOnce(text, lang, voice) {
+    return new Promise(function (resolve) {
+      if (!speechSupported) return resolve();
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = 0.9;
+        u.pitch = 1.1;
+        u.volume = 1;
+        if (voice) u.voice = voice;
+        u.onend = function () { resolve(); };
+        u.onerror = function () { resolve(); };
+        window.speechSynthesis.speak(u);
+        // أمان لو onend مش اتشغل
+        setTimeout(resolve, 2600);
+      } catch (e) { resolve(); }
+    });
+  }
+
+  // نطق عربي ثم إنجليزي
+  function speakBilingual(arText, enText) {
+    if (!speechSupported) return;
+    window.speechSynthesis.cancel();
+    speakOnce(arText, 'ar-SA', arabicVoice).then(function () {
+      return speakOnce(enText, 'en-US', englishVoice);
+    });
+  }
+
+  // نطق عربي فقط
+  function speakArabic(text) {
+    if (!speechSupported) return;
+    window.speechSynthesis.cancel();
+    speakOnce(text, 'ar-SA', arabicVoice);
+  }
+
+  // صوت نقرة عالي الجودة
+  var audioCtx = null;
+  function ensureAudio() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function playClick() {
+    try {
+      var ctx = ensureAudio(); if (!ctx) return;
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.frequency.value = 760; osc.type = 'sine';
+      gain.gain.setValueAtTime(0.09, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.14);
+    } catch (e) {}
+  }
+
+  /* =====================================================
+     التنقل
+     ===================================================== */
+  function showScreen(id) {
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) screens[i].classList.remove('active');
+    var target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      ensureAudio(); playClick();
+      if (btn.getAttribute('data-target') === 'home' && speechSupported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      showScreen(btn.getAttribute('data-target'));
+    });
+  });
+
+  /* =====================================================
+     بناء شبكة الحيوانات
+     ===================================================== */
+  var animalsGrid = document.getElementById('animals-grid');
+  animals.forEach(function (animal) {
+    var el = document.createElement('button');
+    el.className = 'card';
+    el.innerHTML =
+      '<span class="emoji">' + animal.emoji + '</span>' +
+      '<span class="label">' + animal.ar + '</span>' +
+      '<span class="sub">' + animal.en + '</span>';
+    el.addEventListener('click', function () {
+      ensureAudio(); playClick();
+      speakBilingual(animal.ar, animal.en);
+      el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+    });
+    animalsGrid.appendChild(el);
+  });
+
+  /* =====================================================
+     بناء شبكة الألوان
+     ===================================================== */
+  var colorsGrid = document.getElementById('colors-grid');
+  colors.forEach(function (color) {
+    var el = document.createElement('button');
+    el.className = 'card';
+    el.innerHTML =
+      '<span class="color-circle" style="background:' + color.hex + '"></span>' +
+      '<span class="label">' + color.ar + '</span>' +
+      '<span class="sub">' + color.en + '</span>';
+    el.addEventListener('click', function () {
+      ensureAudio(); playClick();
+      speakBilingual(color.ar, color.en);
+      el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+    });
+    colorsGrid.appendChild(el);
+  });
+
+  /* =====================================================
+     لوحة التلوين
+     ===================================================== */
+  var currentColor = '#e53935';
+  var currentDrawing = 0;
+  var paletteEl = document.getElementById('palette');
+  var selectorEl = document.getElementById('image-selector');
+  var svgEl = document.getElementById('coloring-svg');
+
+  function renderDrawing(index) {
+    currentDrawing = index;
+    svgEl.innerHTML = drawings[index].svg;
+    var thumbs = selectorEl.querySelectorAll('.image-thumb');
+    thumbs.forEach(function (t, i) { t.classList.toggle('selected', i === index); });
+  }
+
+  drawings.forEach(function (d, i) {
+    var btn = document.createElement('button');
+    btn.className = 'image-thumb' + (i === 0 ? ' selected' : '');
+    btn.innerHTML =
+      '<div class="thumb-preview"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">' +
+      d.svg + '</svg></div><span>' + d.name + '</span>';
+    btn.addEventListener('click', function () {
+      ensureAudio(); playClick();
+      renderDrawing(i);
+      speakArabic(d.name);
+    });
+    selectorEl.appendChild(btn);
+  });
+
+  renderDrawing(0);
+
+  paletteColors.forEach(function (c) {
+    var swatch = document.createElement('button');
+    swatch.className = 'swatch';
+    swatch.style.background = c.hex;
+    swatch.title = c.ar + ' - ' + c.en;
+    if (c.hex.toLowerCase() === currentColor.toLowerCase()) swatch.classList.add('selected');
+    swatch.addEventListener('click', function () {
+      ensureAudio(); currentColor = c.hex; playClick();
+      speakBilingual(c.ar, c.en);
+      document.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('selected'); });
+      swatch.classList.add('selected');
+    });
+    paletteEl.appendChild(swatch);
+  });
+
+  svgEl.addEventListener('click', function (e) {
+    var target = e.target.closest ? e.target.closest('.colorable') : null;
+    if (!target) return;
+
+    if (target.tagName.toLowerCase() === 'g') {
+      target.querySelectorAll('circle,rect,polygon,ellipse').forEach(function (c) {
+        c.setAttribute('fill', currentColor);
+      });
+    } else {
+      target.setAttribute('fill', currentColor);
+    }
+
+    ensureAudio(); playClick();
+
+    var known = paletteColors.find(function (c) {
+      return c.hex.toLowerCase() === currentColor.toLowerCase();
+    });
+    if (known) speakArabic(known.ar);
+  });
+
+  document.getElementById('reset-coloring').addEventListener('click', function () {
+    ensureAudio(); playClick();
+    renderDrawing(currentDrawing);
+    speakArabic('مَسحنا الرسمة');
+  });
+
+  /* =====================================================
+     ترحيب صوتي لجوجو
+     ===================================================== */
+  var greeted = false;
+  document.addEventListener('click', function () {
+    ensureAudio();
+    if (greeted) return;
+    greeted = true;
+    setTimeout(function () {
+      speakArabic('أهلاً يا جوجو، تحبي تلعبي إيه؟');
+    }, 250);
+  }, { once: true });
+
+  console.log('[لعبة جوجو] جاهزة ✓ -', animals.length, 'حيوان،', colors.length, 'لون،', drawings.length, 'رسمة');
 })();
 </script>
 </body>
